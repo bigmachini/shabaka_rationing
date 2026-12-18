@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_ration_enroll_wizard" model="ir.ui.view">
+        <field name="name">shabaka_rationing.enroll_wizard.form</field>
+        <field name="model">shabaka_rationing.enroll_wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="limit"/>
+                    <field name="device_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_enroll" type="object" string="Enrol" class="btn-primary"/>
+                    <button name="action_remove" type="object" string="Remove from Rationing"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_ration_enroll_wizard" model="ir.actions.act_window">
+        <field name="name">Rationing: Enrol / Remove Meters</field>
+        <field name="res_model">shabaka_rationing.enroll_wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="shabaka_water.model_shabaka_water_device"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

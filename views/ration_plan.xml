@@ -1,0 +1,85 @@
+<odoo>
+    <record id="view_ration_plan_tree" model="ir.ui.view">
+        <field name="name">shabaka_rationing.plan.tree</field>
+        <field name="model">shabaka_rationing.plan</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="needs_attention" decoration-warning="closed">
+                <field name="device_id"/>
+                <field name="limit"/>
+                <field name="consumed"/>
+                <field name="closed"/>
+                <field name="valve_verified"/>
+                <field name="needs_attention"/>
+                <field name="last_poll"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ration_plan_form" model="ir.ui.view">
+        <field name="name">shabaka_rationing.plan.form</field>
+        <field name="model">shabaka_rationing.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="start_day" type="object" string="Start Day Now"/>
+                    <button name="poll" type="object" string="Poll Now"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="device_id"/>
+                            <field name="limit"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="day"/>
+                            <field name="baseline"/>
+                            <field name="baseline_pending"/>
+                            <field name="last_reading"/>
+                            <field name="consumed"/>
+                        </group>
+                        <group string="Valve">
+                            <field name="closed"/>
+                            <field name="valve_verified"/>
+                            <field name="closed_reading"/>
+                            <field name="retry_count"/>
+                            <field name="needs_attention"/>
+                            <field name="last_poll"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Events">
+                            <field name="event_ids" readonly="1">
+                                <tree>
+                                    <field name="timestamp"/>
+                                    <field name="event_type"/>
+                                    <field name="reading"/>
+                                    <field name="message"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_ration_plan_search" model="ir.ui.view">
+        <field name="name">shabaka_rationing.plan.search</field>
+        <field name="model">shabaka_rationing.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="device_id"/>
+                <filter name="closed" string="Closed" domain="[('closed', '=', True)]"/>
+                <filter name="attention" string="Needs Attention" domain="[('needs_attention', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_ration_plan" model="ir.actions.act_window">
+        <field name="name">Rationing Plans</field>
+        <field name="res_model">shabaka_rationing.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

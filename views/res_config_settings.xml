@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_ration_config_settings" model="ir.ui.view">
+        <field name="name">shabaka_rationing.config.settings.form</field>
+        <field name="model">shabaka_rationing.config.settings</field>
+        <field name="arch" type="xml">
+            <form string="Rationing Settings" create="0">
+                <header>
+                    <button string="Save" type="object" name="execute" class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel" special="cancel"/>
+                </header>
+                <group>
+                    <field name="ration_poll_hours"/>
+                    <field name="ration_tolerance"/>
+                    <field name="ration_retry_minutes"/>
+                    <field name="ration_max_retries"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    <record id="action_ration_config" model="ir.actions.act_window">
+        <field name="name">Rationing Settings</field>
+        <field name="res_model">shabaka_rationing.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+    </record>
+</odoo>
