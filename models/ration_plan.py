@@ -15,6 +15,8 @@ class RationPlan(models.Model):
 
     device_id = fields.Many2one('shabaka_water.device', string='Meter', required=True, index=True,
                                 ondelete='cascade', tracking=True)
+    partner_id = fields.Many2one(related='device_id.partner_id', string='Partner', store=True, readonly=True,
+                                 index=True)
     limit = fields.Float(string='Daily Limit (m³)', digits=(8, 3), required=True, tracking=True)
     active = fields.Boolean(default=True)
     day = fields.Date(string='Baseline Day', readonly=True)

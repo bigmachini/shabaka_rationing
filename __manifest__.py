@@ -7,7 +7,7 @@
     'license': 'LGPL-3',
     'category': 'Uncategorized',
     'version': '0.1',
-    'depends': ['shabaka_water', 'queue_job'],
+    'depends': ['shabaka_water', 'shabaka_partner', 'queue_job'],
     'data': [
         'security/ir.model.access.csv',
         'views/ration_plan.xml',

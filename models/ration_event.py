@@ -17,6 +17,7 @@ class RationEvent(models.Model):
 
     plan_id = fields.Many2one('shabaka_rationing.plan', required=True, ondelete='cascade', index=True)
     device_id = fields.Many2one(related='plan_id.device_id', store=True, index=True)
+    partner_id = fields.Many2one(related='plan_id.partner_id', store=True, string='Partner')
     timestamp = fields.Datetime(default=fields.Datetime.now, required=True)
     event_type = fields.Selection(EVENT_TYPES, required=True)
     reading = fields.Float(digits=(8, 3))
