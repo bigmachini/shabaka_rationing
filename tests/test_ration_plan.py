@@ -52,3 +52,20 @@ class TestRationPlan(TransactionCase):
         self.plan.poll()
         self.assertFalse(self.plan.closed)
         self.assertTrue(self.plan.baseline_pending)
+
+    def test_uplink_reading_closes_and_postpones_poll(self):
+        self.plan.start_day()
+        self.plan.process_reading(100.0, valve_status='00')
+        self.plan.last_poll = '2000-01-01 00:00:00'
+        self.plan.process_reading(101.0, valve_status='00')
+        self.assertTrue(self.plan.closed)
+        self.assertTrue(self.plan.last_poll.year > 2000)
+
+    def test_uplink_valve_open_while_closed_resends_close(self):
+        self.plan.start_day()
+        self.plan.process_reading(100.0)
+        self.plan.process_reading(101.0)
+        self.plan.valve_command_time = '2000-01-01 00:00:00'
+        self.calls.clear()
+        self.plan.process_reading(101.0, valve_status='00')
+        self.assertEqual(self.calls.count('close_valve'), 1)

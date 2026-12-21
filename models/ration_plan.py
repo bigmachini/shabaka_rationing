@@ -106,11 +106,17 @@ class RationPlan(models.Model):
             plan._log('day_started')
             plan._request_reading()
 
-    def process_reading(self, value):
+    def process_reading(self, value, valve_status=None):
+        """Handle a cumulative reading from a polled response or a regular uplink.
+
+        `valve_status` ('00' open / '01' closed / '11' abnormal) is only known for uplinks.
+        """
+        retry_delay = timedelta(minutes=int(self._param('retry_minutes', 10)))
         for plan in self:
-            plan.last_reading = value
+            now = fields.Datetime.now()
+            plan.write({'last_reading': value, 'last_poll': now})  # any reading postpones the next poll
             if plan.baseline_pending or value < plan.baseline:
-                plan.write({'baseline': value, 'baseline_pending': False, 'last_poll': fields.Datetime.now()})
+                plan.write({'baseline': value, 'baseline_pending': False})
                 plan._log('baseline', reading=value)
                 continue
             if not plan.closed:
@@ -118,12 +124,19 @@ class RationPlan(models.Model):
                     plan.write({'closed': True, 'closed_reading': value, 'retry_count': 0})
                     plan._send_valve('close')
                     plan._log('closed', f"Consumed {value - plan.baseline:.3f} of {plan.limit:.3f} m³", value)
-            else:
-                tol = float(self._param('tolerance', 0.01))
-                if plan.closed_reading and value - plan.closed_reading > tol:
-                    plan.closed_reading = value
-                    plan._log('leak_through', 'Water still flowing, re-sending close', value)
-                    plan._send_valve('close')
+                continue
+            tol = float(self._param('tolerance', 0.01))
+            command_pending = plan.valve_command_time and plan.valve_command_time + retry_delay > now
+            if plan.closed_reading and value - plan.closed_reading > tol:
+                plan.closed_reading = value
+                plan._log('leak_through', 'Water still flowing, re-sending close', value)
+                plan._send_valve('close')
+            elif valve_status == '00' and not command_pending:
+                plan._log('valve_failed', 'Uplink reports valve open while rationing closed', value)
+                plan._send_valve('close')
+            elif valve_status == '01' and not plan.valve_verified:
+                plan.write({'valve_verified': True, 'needs_attention': False})
+                plan._log('verified_closed', 'Confirmed by uplink', value)
 
     def on_command_result(self, log):
         for plan in self:
