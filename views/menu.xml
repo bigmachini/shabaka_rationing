@@ -2,5 +2,6 @@
     <menuitem id="menu_ration_root" name="Rationing" parent="shabaka_water.menu_devices" sequence="60"/>
     <menuitem id="menu_ration_plans" name="Plans" parent="menu_ration_root" action="action_ration_plan" sequence="1"/>
     <menuitem id="menu_ration_events" name="Events" parent="menu_ration_root" action="action_ration_event" sequence="2"/>
-    <menuitem id="menu_ration_settings" name="Settings" parent="menu_ration_root" action="action_ration_config" sequence="3"/>
+    <menuitem id="menu_ration_settings" name="Settings" parent="menu_ration_root" action="action_ration_config" sequence="3"
+              groups="base.group_erp_manager"/>
 </odoo>

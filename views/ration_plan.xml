@@ -22,9 +22,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="start_day" type="object" string="Start Day Now"/>
-                    <button name="poll" type="object" string="Poll Now" invisible="stopping"/>
-                    <button name="action_stop" type="object" string="Stop Rationing" invisible="stopping or not active"
+                    <button name="start_day" type="object" string="Start Day Now" groups="base.group_erp_manager"/>
+                    <button name="poll" type="object" string="Poll Now" invisible="stopping" groups="base.group_erp_manager"/>
+                    <button name="action_stop" type="object" string="Stop Rationing" invisible="stopping or not active" groups="base.group_erp_manager"
                             confirm="Stop rationing for this meter? A valve closed by rationing will be reopened first."/>
                 </header>
                 <sheet>
@@ -89,6 +89,7 @@
         <field name="model_id" ref="model_shabaka_rationing_plan"/>
         <field name="binding_model_id" ref="model_shabaka_rationing_plan"/>
         <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('base.group_erp_manager'))]"/>
         <field name="state">code</field>
         <field name="code">records.action_stop()</field>
     </record>

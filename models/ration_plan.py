@@ -206,11 +206,6 @@ class RationPlan(models.Model):
         self._log('stopped', message)
         self.write({'stopping': False, 'closed': False, 'needs_attention': False, 'active': False})
 
-    def unlink(self):
-        for plan in self.filtered('closed'):
-            plan._send_valve('open')
-        return super().unlink()
-
     def write(self, vals):
         if vals.get('active') is False:
             for plan in self.filtered('closed'):

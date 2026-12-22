@@ -24,5 +24,5 @@ class RationEnrollWizard(models.TransientModel):
 
     def action_remove(self):
         plans = self.env['shabaka_rationing.plan'].search([('device_id', 'in', self.device_ids.ids)])
-        plans.unlink()
+        plans.action_stop()  # reopens closed valves, then archives (plans are never deleted)
         return {'type': 'ir.actions.act_window_close'}
