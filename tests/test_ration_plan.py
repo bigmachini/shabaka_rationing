@@ -53,6 +53,25 @@ class TestRationPlan(TransactionCase):
         self.assertFalse(self.plan.closed)
         self.assertTrue(self.plan.baseline_pending)
 
+    def test_stop_reopens_then_archives_on_confirmation(self):
+        self.plan.write({'closed': True})
+        self.plan.action_stop()
+        self.assertTrue(self.plan.stopping)
+        self.assertTrue(self.plan.active)
+        self.assertIn('open_valve', self.calls)
+        self.plan.process_reading(500.0)  # must not re-close while stopping
+        self.assertNotIn('close_valve', self.calls)
+        log = self.env['shabaka_water.device_command_log'].create(
+            {'device_id': self.device.id, 'command': 'open_valve', 'state': 'confirmed'})
+        self.plan.valve_command_id = log
+        self.plan.on_command_result(log)
+        self.assertFalse(self.plan.active)
+
+    def test_stop_without_closed_valve_archives_now(self):
+        self.plan.action_stop()
+        self.assertFalse(self.plan.active)
+        self.assertNotIn('open_valve', self.calls)
+
     def test_uplink_reading_closes_and_postpones_poll(self):
         self.plan.start_day()
         self.plan.process_reading(100.0, valve_status='00')

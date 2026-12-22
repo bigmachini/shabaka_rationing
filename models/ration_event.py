@@ -6,6 +6,7 @@ EVENT_TYPES = [
     ('verified_closed', 'Close Verified'), ('verified_open', 'Open Verified'),
     ('valve_failed', 'Valve Command Failed'), ('retry', 'Command Re-sent'),
     ('leak_through', 'Water Flowing While Closed'), ('unverified', 'Valve Not Verified'),
+    ('stopping', 'Stopping'), ('stopped', 'Rationing Stopped'),
     ('error', 'Error'),
 ]
 

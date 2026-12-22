@@ -11,6 +11,7 @@
                 <field name="closed"/>
                 <field name="valve_verified"/>
                 <field name="needs_attention"/>
+                <field name="stopping"/>
                 <field name="last_poll"/>
             </tree>
         </field>
@@ -22,7 +23,9 @@
             <form>
                 <header>
                     <button name="start_day" type="object" string="Start Day Now"/>
-                    <button name="poll" type="object" string="Poll Now"/>
+                    <button name="poll" type="object" string="Poll Now" invisible="stopping"/>
+                    <button name="action_stop" type="object" string="Stop Rationing" invisible="stopping or not active"
+                            confirm="Stop rationing for this meter? A valve closed by rationing will be reopened first."/>
                 </header>
                 <sheet>
                     <group>
@@ -45,6 +48,7 @@
                             <field name="closed_reading"/>
                             <field name="retry_count"/>
                             <field name="needs_attention"/>
+                            <field name="stopping"/>
                             <field name="last_poll"/>
                         </group>
                     </group>
@@ -79,6 +83,14 @@
                 <filter name="attention" string="Needs Attention" domain="[('needs_attention', '=', True)]"/>
             </search>
         </field>
+    </record>
+    <record id="action_ration_plan_stop" model="ir.actions.server">
+        <field name="name">Stop Rationing</field>
+        <field name="model_id" ref="model_shabaka_rationing_plan"/>
+        <field name="binding_model_id" ref="model_shabaka_rationing_plan"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">records.action_stop()</field>
     </record>
     <record id="action_ration_plan" model="ir.actions.act_window">
         <field name="name">Rationing Plans</field>
